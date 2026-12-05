@@ -45,3 +45,13 @@ def test_source_prefers_the_forecast_runs_fresher_copy(tmp_path, monkeypatch):
     assert build_site.source("satcat.csv") == build_site.DATA_DIR / "satcat.csv"
     (tmp_path / "satcat.csv").write_text("x")
     assert build_site.source("satcat.csv") == tmp_path / "satcat.csv"
+
+
+def test_the_page_counts_visits_with_goatcounter_and_says_so():
+    from pathlib import Path
+
+    html = (Path(__file__).resolve().parents[1] / "site" / "index.html").read_text(encoding="utf-8")
+    assert 'data-goatcounter="https://yatharthjaggi.goatcounter.com/count"' in html
+    assert 'src="//gc.zgo.at/count.js"' in html
+    assert "counts only visits" in html, "the page says what is counted"
+
